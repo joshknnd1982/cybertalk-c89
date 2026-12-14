@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberTalk for NVDA</title>
+</head>
+<body>
+<h1>CyberTalk for NVDA</h1>
+
+<p>This add-on adds the <strong>CyberTalk</strong> speech synthesizer to NVDA. CyberTalk is Panasonic's
+text-to-speech engine from 1997, with a male and a female voice and a database of recorded number words.
+It runs on a portable reimplementation that produces exactly the same audio as the original engine.</p>
+
+<p>To use it, open NVDA's Speech settings (NVDA+Control+V opens the voice settings directly) and choose
+<em>CyberTalk</em> as the synthesizer. The add-on works with 32-bit and 64-bit NVDA.</p>
+
+<h2>Voice settings</h2>
+<table border="1">
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td>Voice</td><td>Male or Female.</td></tr>
+<tr><td>Rate</td><td>Speaking speed. 50 is the engine's normal speed.</td></tr>
+<tr><td>Pitch</td><td>Voice pitch. 50 is each voice's normal pitch.</td></tr>
+<tr><td>Volume</td><td>Loudness, applied by the engine itself.</td></tr>
+<tr><td>Brightness</td><td>The engine's brightness (tone colour) setting.</td></tr>
+<tr><td>Use recorded number voice</td><td>Numbers, amounts and dates are read with the engine's recorded number words.</td></tr>
+<tr><td>Allow embedded SAPI tags</td><td>Off by default. When on, text may contain the engine's SAPI 4 tags, for example
+<code>\Spd=150\</code>, <code>\Pit=120\</code> or <code>\Pau=500\</code>. When off, backslashes are removed from the
+text, so documents and web pages cannot change the voice.</td></tr>
+<tr><td>Trim silence</td><td>On by default. Drops the silence the engine adds before and after everything it says,
+so NVDA responds faster. Pauses inside the text are kept.</td></tr>
+</table>
+<p>Voice, rate, pitch, volume, brightness and the recorded number voice are also in the synth settings ring.</p>
+
+<h2>How NVDA's speech features are handled</h2>
+<ul>
+<li><strong>Say all and indexing:</strong> everything NVDA sends at once is spoken as one sentence flow, so
+intonation is natural. NVDA's position markers are passed to the engine as bookmarks, which do not change the
+sound, and NVDA is told about each one when the audio reaches it.</li>
+<li><strong>Capital letters and other pitch, rate or volume changes</strong> are made inside the same
+utterance.</li>
+<li><strong>Spelling and character navigation:</strong> letters are spoken by name.</li>
+<li><strong>Audio</strong> goes to the output device selected in NVDA.</li>
+</ul>
+
+<h2>Notes</h2>
+<ul>
+<li>The engine reads English only. Accented letters are read without their accents.</li>
+<li>A few unusual inputs crash the original engine, for example a 20-digit number with the recorded number voice
+on. Here the text NVDA sent at that moment is skipped instead (say all keeps going), and speech continues
+normally afterwards.</li>
+</ul>
+</body>
+</html>
