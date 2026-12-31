@@ -11,7 +11,8 @@ const int sdm_charset = SDM_CP1252;
 const int sdm_max_chunk = 1000;
 const int sdm_gap_ms = 250;
 const int sdm_cut_at_marks = 1;
-const char *const sdm_names = "";
+const char *const sdm_names = "*_~^|";
+const int sdm_has_pitch = 1;
 static cybertalk *h;
 
 const SdmVoice *sdm_voices(int *n)
