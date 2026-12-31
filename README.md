@@ -218,3 +218,34 @@ nvda/                    NVDA synthesizer add-on (see nvda/README.md)
 The engine, its algorithms and its voice data are Panasonic's work from 1997.
 This package contains them in translated form, so use it only in ways your rights
 to the original software allow.
+
+## Sona Linux and NixOS
+
+CyberTalk speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit PCs) through Speech Dispatcher, so Linda, Orca and Fenrir can use it.
+
+1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/cybertalk-c89/releases), download `cybertalk-speechd-1.0.0-x86_64-linux.nix-closure.xz` and `cybertalk-speechd-1.0.0-x86_64-linux.store-path.txt`.
+2. In a terminal, in the folder with both files:
+
+   ```sh
+   xz -dc cybertalk-speechd-1.0.0-x86_64-linux.nix-closure.xz | sudo nix-store --import
+   nix profile add $(cat cybertalk-speechd-1.0.0-x86_64-linux.store-path.txt)
+   cybertalk-voice-setup
+   ```
+
+   Instead of the last command you can use the new menu entry, "Set up the CyberTalk voice".
+
+3. Choose the voice in Sona Manager, Speech, or try it: `spd-say -o cybertalk hello`
+
+`cybertalk-voice-setup --remove` takes the voice out again.
+
+Fenrir, the screen reader of the text consoles, runs as root and has a Speech Dispatcher of its own. `cybertalk-voice-setup --console` adds the voice there too; it asks for your password. On NixOS, [nixos-module.nix](nixos-module.nix) adds the voice for everybody on the computer.
+
+Rate, pitch, volume, voice and language are set in the screen reader. The engine's own settings have a command, and a change is heard in the next words spoken:
+
+```sh
+cybertalk-settings                 # lists them, and what they are now
+cybertalk-settings EndPause 100   # changes one
+cybertalk-settings --help          # says the rest
+```
+
+To build it yourself instead, in this folder: `nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./package.nix { }'`
