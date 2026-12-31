@@ -29,4 +29,4 @@ The add-on is built on Windows with `nvda\build_addon.bat` and both MinGW-w64 to
 
 ## Rights
 
-The engine, its algorithms and its voice data are Panasonic's work. Use them only in ways your rights to the original software allow. This repository has no licence file.
+The engine, its algorithms and its voice data are Panasonic's work. Use them only in ways your rights to the original software allow. The code is under the [MIT License](https://github.com/joshknnd1982/cybertalk-c89/blob/main/LICENSE), which does not cover this data; [NOTICE](https://github.com/joshknnd1982/cybertalk-c89/blob/main/NOTICE) says more.

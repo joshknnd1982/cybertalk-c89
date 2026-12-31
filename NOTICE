@@ -1,0 +1,9 @@
+The code in this repository is by Josh Kennedy and is under the MIT License, in the
+file LICENSE.
+
+That license does not cover what comes from others:
+
+- The voice data: the male voice, the female voice and the recorded numbers.
+  They come from CyberTalk and belong to Panasonic.
+
+Programs and libraries built from this repository hold both the code and that data.
