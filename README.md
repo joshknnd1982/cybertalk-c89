@@ -218,3 +218,22 @@ nvda/                    NVDA synthesizer add-on (see nvda/README.md)
 The engine, its algorithms and its voice data are Panasonic's work from 1997.
 This package contains them in translated form, so use it only in ways your rights
 to the original software allow.
+
+## Sona Linux and NixOS
+
+CyberTalk speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit PCs) through Speech Dispatcher, so Linda, Orca and Fenrir can use it.
+
+1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/cybertalk-c89/releases), download `cybertalk-speechd-1.0.0-x86_64-linux.nix-closure.xz` and `cybertalk-speechd-1.0.0-x86_64-linux.store-path.txt`.
+2. In a terminal, in the folder with both files:
+
+   ```sh
+   xz -dc cybertalk-speechd-1.0.0-x86_64-linux.nix-closure.xz | sudo nix-store --import
+   nix profile add $(cat cybertalk-speechd-1.0.0-x86_64-linux.store-path.txt)
+   cybertalk-voice-setup
+   ```
+
+3. Choose the voice in Sona Manager, Speech, or try it: `spd-say -o cybertalk hello`
+
+`cybertalk-voice-setup --remove` takes the voice out again.
+
+To build it yourself instead, in this folder: `nix-build -E 'with import <nixpkgs> { config.allowUnfree = true; }; callPackage ./package.nix { }'`
