@@ -9,8 +9,9 @@
 const char *const sdm_name = "cybertalk";
 const int sdm_charset = SDM_CP1252;
 const int sdm_max_chunk = 1000;
-const int sdm_gap_ms = 150;
-const int sdm_cut_at_marks = 0;
+const int sdm_gap_ms = 250;
+const int sdm_cut_at_marks = 1;
+const char *const sdm_names = "";
 static cybertalk *h;
 
 const SdmVoice *sdm_voices(int *n)
@@ -58,7 +59,7 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     cyd_set_param(h, CYD_PITCH, p->pitch <= 50 ? r[0] + (r[1] - r[0]) * p->pitch / 50
                                                : r[1] + (r[2] - r[1]) * (p->pitch - 50) / 50);
     cyd_set_param(h, CYD_VOLUME, p->volume * 255 / 100);
-    rc = cyd_speak(h, s, 0, sdm_out, NULL);
+    rc = cyd_speak(h, s, CYD_TRIM, sdm_out, NULL);
     free(s);
     return rc;
 }
