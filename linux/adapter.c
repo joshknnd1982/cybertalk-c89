@@ -10,6 +10,7 @@ const char *const sdm_name = "cybertalk";
 const int sdm_charset = SDM_CP1252;
 const int sdm_max_chunk = 1000;
 const int sdm_gap_ms = 150;
+const int sdm_cut_at_marks = 0;
 static cybertalk *h;
 
 const SdmVoice *sdm_voices(int *n)
@@ -19,6 +20,13 @@ const SdmVoice *sdm_voices(int *n)
     *n = 2;
     return v;
 }
+enum { O_BRIGHT, O_NUMBERS, O_RAW };
+SdmOption sdm_options[] = {
+    SDM_NUMBER("Brightness", "how bright the voice is", 0, 15, 8),
+    SDM_YES_NO("RecordedNumbers", "whether numbers are said with recorded speech", 0),
+    SDM_YES_NO("EmbeddedTags", "whether SAPI tags in a text, such as \\Pit=100\\, are obeyed", 0),
+    SDM_END };
+#define OPT(o) (sdm_options[o].value)
 int sdm_rate(void) { return CYBERTALK_SAMPLE_RATE; }
 int sdm_open(const char *dir, char *err, int size)
 {
@@ -26,6 +34,11 @@ int sdm_open(const char *dir, char *err, int size)
     h = cyd_open();
     if (!h) snprintf(err, (size_t)size, "CyberTalk did not start");
     return h ? 0 : -1;
+}
+void sdm_configure(void)
+{
+    cyd_set_param(h, CYD_BRIGHTNESS, OPT(O_BRIGHT));
+    cyd_set_param(h, CYD_NUMBERS, OPT(O_NUMBERS));
 }
 int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *ids, int n)
 {
@@ -37,7 +50,7 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     if (!s) return -1;
     for (i = 0; i <= len; i++) {         /* marks are \Mrk=n\ tags in the text */
         while (m < n && (size_t)offs[m] <= i) o += sprintf(o, "\\Mrk=%d\\", ids[m++]);
-        if (i < len) *o++ = text[i] == '\\' ? ' ' : text[i];
+        if (i < len) *o++ = text[i] == '\\' && !OPT(O_RAW) ? ' ' : text[i];
     }
     *o = 0;
     cyd_set_param(h, CYD_VOICE, p->voice == 1);
@@ -45,7 +58,7 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     cyd_set_param(h, CYD_PITCH, p->pitch <= 50 ? r[0] + (r[1] - r[0]) * p->pitch / 50
                                                : r[1] + (r[2] - r[1]) * (p->pitch - 50) / 50);
     cyd_set_param(h, CYD_VOLUME, p->volume * 255 / 100);
-    rc = cyd_speak(h, s, CYD_TRIM, sdm_out, NULL);
+    rc = cyd_speak(h, s, 0, sdm_out, NULL);
     free(s);
     return rc;
 }
