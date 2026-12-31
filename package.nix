@@ -47,11 +47,14 @@ stdenv.mkDerivation {
     for f in say voice-setup; do
       substitute linux/$f.sh $out/bin/cybertalk-$f \
         --subst-var-by shell ${stdenv.shell} --subst-var out \
-        --subst-var-by coreutils ${coreutils} --subst-var-by pipewire ${pipewire} \
+        --subst-var-by coreutils ${coreutils} \
         --subst-var-by module cybertalk --subst-var-by command cybertalk \
         --subst-var-by title "CyberTalk"
       chmod 755 $out/bin/cybertalk-$f
     done
+    mkdir -p $out/share/applications
+    substitute linux/voice-setup.desktop $out/share/applications/cybertalk-voice-setup.desktop \
+      --subst-var-by command cybertalk --subst-var-by title "CyberTalk"
     runHook postInstall
   '';
 
