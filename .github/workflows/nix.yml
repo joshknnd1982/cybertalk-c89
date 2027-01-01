@@ -35,6 +35,11 @@ jobs:
             in (pkgs.callPackage ./package.nix { }).overrideAttrs { doCheck = false; }'
       - name: Measure how quickly it answers
         run: python3 linux/test_latency.py ./quick/bin/sd_cybertalk
+      - name: Try the setup command
+        if: success() || failure()
+        run: |
+          sh linux/test_setup.sh ./quick cybertalk cybertalk
+          sudo env "PATH=$PATH" sh linux/test_setup.sh --root ./quick cybertalk cybertalk
       - name: Hear it through a real Speech Dispatcher
         if: success() || failure()
         run: |
